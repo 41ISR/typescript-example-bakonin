@@ -1,4 +1,4 @@
-;<div className="app">
+<div className="app">
     <h1>Expense Tracker</h1>
     {/* Input Form */}
     <div className="form">
