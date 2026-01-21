@@ -5,16 +5,19 @@ import type { IExpense } from "../App"
 interface IExpenseCardProps extends IExpense {
 // ? = необязательный
     necessary?: boolean
+    handleDelete: (id: number) => void
 }
 
 
 
-export const ExpenseCard = ({title, category, amount, necessary}: IExpenseCardProps) => {
+export const ExpenseCard = ({id, title, category, amount, necessary, handleDelete}: IExpenseCardProps) => {
+
+
     return (
         // ? = then
         // : = else
         // пробел перед expense чтобы не было expenseexpense--necessary
-        <div className={`expense${necessary ? " expense--necessary" : ""}`}>
+        <div onClick={() => handleDelete(id)} className={`expense${necessary ? " expense--necessary" : ""}`}>
             <div>
                 {title}
                 <div className="category">{category}</div>

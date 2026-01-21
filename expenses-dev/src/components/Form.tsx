@@ -1,19 +1,28 @@
+import type { ChangeEvent, FormEvent } from "react"
+import type { IData } from "../App"
 
-export const Form = () => {
+interface IFormProps {
+  data: IData,
+  handleFormChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
+  handleSubmit: (e: FormEvent<HTMLFormElement>) => void
+}
+
+
+export const Form = ({data, handleFormChange, handleSubmit}: IFormProps) => {
   return (
-    <form className="form">
+    <form onSubmit={handleSubmit} className="form">
             <div className="form">
-          <input type="text" placeholder="Expense title" />
-          <input type="number" placeholder="Amount" />
-          <select>
+          {/* вызывается в app.tsx const handleFormChange */}
+          <input onChange={handleFormChange} value={data.title} name="title" type="text" placeholder="Expense title" />
+          <input onChange={handleFormChange} value={data.amount} name="amount" type="number" placeholder="Amount" />
+          <select onChange={handleFormChange} value={data.category} name="category">
             <option value="">Select category</option>
-            <option>Food</option>
-            <option>Transport</option>
-            <option>Fun</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="fun">Fun</option>
           </select>
           <button>Add Expense</button>
         </div>
-        <div className="total">Total: $42.50</div>
         </form>
   )
 }
